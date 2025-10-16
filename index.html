@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatBox - Modern Chat Interface</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <div class="header-info">
+                <div class="avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="header-text">
+                    <h3>ChatBot Assistant</h3>
+                    <span class="status">Online</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon" id="clearChat" title="Clear Chat">
+                    <i class="fas fa-trash"></i>
+                </button>
+                <button class="btn-icon" id="settings" title="Settings">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message">
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <div class="message-text">
+                        Hello! I'm your AI assistant. How can I help you today?
+                    </div>
+                    <div class="message-time">Just now</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-input-container">
+            <div class="input-wrapper">
+                <button class="btn-icon" id="attachFile" title="Upload Images" aria-label="Upload Images">
+                    <i class="fas fa-paperclip"></i>
+                </button>
+                <input type="file" id="fileInput" accept="image/*" multiple style="display:none">
+                <div id="attachmentsPreview" class="attachments-preview"></div>
+                <input type="text" id="messageInput" placeholder="Type your message here..." autocomplete="off">
+                <button class="btn-icon" id="emojiBtn" title="Emoji">
+                    <i class="fas fa-smile"></i>
+                </button>
+                <button class="btn-icon" id="voiceBtn" title="Voice Input">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button class="btn-send" id="sendBtn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <div id="emojiPicker" class="emoji-picker" style="display:none"></div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <button class="btn-close" id="closeSettings">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-item">
+                    <label for="themeSelect">Theme:</label>
+                    <select id="themeSelect">
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                        <option value="auto">Auto</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label for="fontSize">Font Size:</label>
+                    <select id="fontSize">
+                        <option value="small">Small</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="large">Large</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label for="soundToggle">Sound Notifications:</label>
+                    <input type="checkbox" id="soundToggle" checked>
+                </div>
+                <div class="setting-item">
+                    <label>Chat Data:</label>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                        <button class="btn-icon" id="exportChat" title="Export Chat" style="width:auto; height:auto; border-radius:8px; padding:6px 10px;"><i class="fas fa-file-export" style="margin-right:6px;"></i>Export</button>
+                        <button class="btn-icon" id="importChatBtn" title="Import Chat" style="width:auto; height:auto; border-radius:8px; padding:6px 10px;"><i class="fas fa-file-import" style="margin-right:6px;"></i>Import</button>
+                        <input type="file" id="importChat" accept="application/json" style="display:none">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
